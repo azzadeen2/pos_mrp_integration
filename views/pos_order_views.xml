@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- POS Order Form View -->
+    <record id="pos_order_form_view_mrp" model="ir.ui.view">
+        <field name="name">pos.order.form.mrp</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Manufacturing Orders button in header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_view_manufacturing_orders" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-cogs"
+                        invisible="manufacturing_order_count == 0">
+                    <field name="manufacturing_order_count" widget="statinfo" string="Manufacturing Orders"/>
+                </button>
+            </xpath>
+            
+            <!-- Add Manufacturing Orders notebook page -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Manufacturing Orders" name="manufacturing_orders"
+                      invisible="manufacturing_order_count == 0">
+                    <field name="manufacturing_order_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="product_id"/>
+                            <field name="product_qty"/>
+                            <field name="state"/>
+                            <field name="date_start"/>
+                            <field name="date_finished"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- POS Order Tree View -->
+    <record id="pos_order_tree_view_mrp" model="ir.ui.view">
+        <field name="name">pos.order.tree.mrp</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="manufacturing_order_count" string="MO Count"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

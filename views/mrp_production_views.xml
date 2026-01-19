@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Manufacturing Order Form View -->
+    <record id="mrp_production_form_view_pos" model="ir.ui.view">
+        <field name="name">mrp.production.form.pos</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add POS Order button in header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_view_pos_order" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-shopping-cart"
+                        invisible="not pos_order_id">
+                    <field name="pos_order_name" widget="statinfo" string="POS Order"/>
+                </button>
+            </xpath>
+            
+            <!-- Add POS Order field in form -->
+            <xpath expr="//field[@name='origin' and not(ancestor::tree)]" position="after">
+                <field name="pos_order_id" readonly="1" 
+                       invisible="not pos_order_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Manufacturing Order Tree View -->
+    <record id="mrp_production_tree_view_pos" model="ir.ui.view">
+        <field name="name">mrp.production.tree.pos</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="pos_order_name" string="POS Order" 
+                       invisible="not pos_order_name"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
